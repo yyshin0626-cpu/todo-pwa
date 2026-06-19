@@ -1,0 +1,98 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --bg: #f0f4ff; --card: #ffffff; --line: #dde3f7;
+  --purple: #7c3aed; --purple-d: #6d28d9; --muted: #9ca3af;
+  --text: #1e1b4b; --green: #10b981; --red: #ef4444;
+}
+html, body { height: 100%; }
+body {
+  font-family: -apple-system, "Segoe UI", "Malgun Gothic", sans-serif;
+  background: var(--bg); color: var(--text);
+}
+.app {
+  max-width: 480px; margin: 0 auto; min-height: 100%;
+  padding: 28px 18px calc(28px + env(safe-area-inset-bottom));
+}
+.top { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 20px; }
+.top h1 { font-size: 28px; font-weight: 800; color: var(--purple); }
+.count { color: var(--purple); font-size: 14px; font-weight: 600; }
+
+/* 입력 폼 */
+.input-wrap { display: flex; flex-direction: column; gap: 8px; margin-bottom: 20px; }
+.input-row { display: flex; gap: 8px; }
+#input {
+  flex: 1; min-height: 48px; padding: 0 14px; font-size: 16px;
+  border: 1.5px solid var(--line); border-radius: 12px;
+  background: var(--card); color: var(--text);
+  box-shadow: 0 2px 6px rgba(124,58,237,.06);
+}
+#input::placeholder { color: var(--muted); }
+#input:focus { outline: none; border-color: var(--purple); }
+.add {
+  min-height: 48px; padding: 0 20px; font-size: 16px; font-weight: 700;
+  border: none; border-radius: 12px; background: var(--purple); color: #fff; cursor: pointer;
+}
+.add:active { background: var(--purple-d); }
+.deadline-input {
+  width: 100%; height: 42px; padding: 0 12px; font-size: 14px; color: var(--text);
+  border: 1.5px solid var(--line); border-radius: 10px; background: var(--card); cursor: pointer;
+}
+.deadline-input:focus { outline: none; border-color: var(--purple); }
+
+/* 우선순위 선택 */
+.priority-row { display: flex; gap: 8px; }
+.prio-opt { flex: 1; }
+.prio-opt input { display: none; }
+.prio-label {
+  display: block; text-align: center; padding: 8px 0; font-size: 13px; font-weight: 600;
+  border: 1.5px solid var(--line); border-radius: 10px; background: var(--card);
+  cursor: pointer; transition: background .15s, border-color .15s;
+}
+.prio-opt input:checked + .prio-label.high { background: #fee2e2; border-color: #f87171; color: #dc2626; }
+.prio-opt input:checked + .prio-label.mid  { background: #fef9c3; border-color: #facc15; color: #b45309; }
+.prio-opt input:checked + .prio-label.low  { background: #dcfce7; border-color: #4ade80; color: #16a34a; }
+
+/* 목록 */
+.list { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+.item {
+  display: flex; align-items: center; gap: 12px;
+  background: var(--card); border: 1.5px solid var(--line);
+  border-radius: 14px; padding: 14px;
+  box-shadow: 0 2px 8px rgba(0,0,0,.04);
+  transition: opacity .2s;
+}
+.item.done { opacity: .55; }
+.item.overdue { border-color: #fca5a5; background: #fff5f5; }
+
+/* 완료 토글 버튼 (동그라미) */
+.toggle-btn {
+  width: 30px; height: 30px; border-radius: 50%; flex-shrink: 0;
+  border: 2.5px solid var(--line); background: var(--card); cursor: pointer;
+  font-size: 15px; font-weight: 900; color: #fff;
+  display: flex; align-items: center; justify-content: center;
+  transition: background .15s, border-color .15s;
+}
+.item.done .toggle-btn { background: var(--green); border-color: var(--green); }
+
+/* 항목 본문 */
+.item-body { flex: 1; display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.item-top { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.text { font-size: 15px; line-height: 1.4; word-break: break-all; }
+.item.done .text { text-decoration: line-through; color: var(--muted); }
+.deadline-tag { font-size: 12px; color: var(--muted); font-weight: 500; }
+.deadline-tag.late { color: var(--red); font-weight: 700; }
+
+/* 우선순위 배지 */
+.prio-badge { font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 6px; white-space: nowrap; }
+.prio-high { background: #fee2e2; color: #dc2626; }
+.prio-mid  { background: #fef9c3; color: #b45309; }
+.prio-low  { background: #dcfce7; color: #16a34a; }
+
+/* 삭제 */
+.del {
+  background: none; border: none; font-size: 18px; padding: 6px; cursor: pointer;
+  min-width: 36px; min-height: 36px; color: var(--muted); flex-shrink: 0;
+}
+.del:hover { color: var(--red); }
+
+.empty { text-align: center; color: var(--muted); margin-top: 48px; font-size: 15px; }
